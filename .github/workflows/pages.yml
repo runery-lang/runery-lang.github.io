@@ -1,0 +1,33 @@
+name: Publish Runery
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Verify and unpack the website from the language release
+        env:
+          VERSION: 1.0.0
+          SHA256: 9ddd4d02b7dba7acf2c673f8132a496843c4ffe625d19d09c1f7adc8d337317e
+        run: |
+          curl --fail --location --retry 3 --output site.zip "https://github.com/runery-lang/runery/releases/download/v$VERSION/runery-site-$VERSION.zip"
+          echo "$SHA256  site.zip" | sha256sum --check
+          unzip -q site.zip -d site
+          test -s site/index.html && test -s site/docs/index.html && test -s site/studio/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: publish
