@@ -19,8 +19,8 @@ jobs:
     steps:
       - name: Verify and unpack the website from the language release
         env:
-          VERSION: 1.0.1
-          SHA256: 678a8b8788b7829b7cae068fecd2670e2bdcc5677b2f7e96ca6b4edca6508d18
+          VERSION: 1.1.0
+          SHA256: 7fe24368bd9cb57a8fc5d0028c05935b711624165b020dba2ca59f7e38216e49
         run: |
           curl --fail --location --retry 3 --output site.zip "https://github.com/runery-lang/runery/releases/download/v$VERSION/runery-site-$VERSION.zip"
           echo "$SHA256  site.zip" | sha256sum --check
